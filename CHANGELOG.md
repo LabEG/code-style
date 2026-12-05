@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.3.0] - 2026-12-05
+
+### 🚀 Features
+
+- Update dependencies and fix new linter warnings
+
+### ⚙️ Miscellaneous Tasks
+
+- *(deps)* Bump minimatch, eslint, @typescript-eslint/utils, @typescript-eslint/typescript-estree, eslint-plugin-jsx-a11y-x and typescript-eslint (#113)
+- *(deps)* Bump cross-spawn from 7.0.6 to 7.1.2 (#114)
+
 ## [7.2.0] - 2026-11-25
 
 ### 🚀 Features
