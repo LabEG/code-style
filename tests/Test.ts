@@ -175,22 +175,19 @@ const isFunction = (value: unknown): value is (...args: unknown[]) => unknown =>
 const typeAssertionIssues = (): {
     unsafeString: string;
     unsafeNumber: number;
-    unsafeObject: {name: string;
-        age: number;};
+    unsafeObject: { name: string; age: number };
     doubleAssertion: string;
     nonNullValue: string;
 } => {
-    const unknownValue: unknown = {name: "test"};
+    const unknownValue: unknown = { name: "test" };
 
     // Safe narrowing instead of unsafe assertions
     const unsafeString = isString(unknownValue) ? unknownValue : "";
     const unsafeNumber = typeof unknownValue === "number" ? unknownValue : 0;
-    const unsafeObject: {name: string;
-        age: number;} = isObject(unknownValue) && isString(unknownValue.name) && typeof unknownValue.age === "number" ?
-        {name: unknownValue.name,
-            age: unknownValue.age} :
-        {name: "default",
-            age: 0};
+    const unsafeObject: { name: string; age: number } = isObject(unknownValue) &&
+        isString(unknownValue.name) && typeof unknownValue.age === "number" ?
+        { name: unknownValue.name, age: unknownValue.age } :
+        { name: "default", age: 0 };
 
     // Reuse of the checked value
     const doubleAssertion = unsafeString;
@@ -199,11 +196,7 @@ const typeAssertionIssues = (): {
     const nullableValue: string | null = Math.random() > 0.5 ? "value" : null;
     const nonNullValue = nullableValue ?? "default"; // Safe alternative
 
-    return {unsafeString,
-        unsafeNumber,
-        unsafeObject,
-        doubleAssertion,
-        nonNullValue};
+    return { unsafeString, unsafeNumber, unsafeObject, doubleAssertion, nonNullValue };
 };
 
 // Testing utility types misuse
@@ -420,9 +413,7 @@ const arrayProblems = (): {
         return acc;
     }, 0);
 
-    return {mapped,
-        filtered,
-        reduced};
+    return { mapped, filtered, reduced };
 };
 
 // Testing type parameter issues
@@ -475,8 +466,8 @@ const mutableConfigInstance: MutableConfig = {
 void [...mutableConfigInstance.permissions, "new-permission"];
 
 // Testing intersection types with proper types
-type IntersectionWithAny = {name: string} & Record<string, unknown>; // Intersection with Record
-type LooseIntersection = Record<string, unknown> & {customProp: unknown}; // Proper intersection
+type IntersectionWithAny = { name: string } & Record<string, unknown>; // Intersection with Record
+type LooseIntersection = Record<string, unknown> & { customProp: unknown }; // Proper intersection
 
 // Union types with proper types
 type UnionWithAny = string | number; // Removed unknown as it overrides others

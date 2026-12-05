@@ -13,10 +13,9 @@
 import * as React from "react";
 import {
     createContext,
-    forwardRef,
     memo,
+    use,
     useCallback,
-    useContext,
     useEffect,
     useImperativeHandle,
     useMemo,
@@ -105,7 +104,7 @@ type RequiredUser = Required<UserData>;
 type PickedUser = Pick<UserData, "id" | "email">; // Fixed non-existent key
 
 // Usage examples to avoid unused errors
-const partialExample: PartialUser = {id: 1};
+const partialExample: PartialUser = { id: 1 };
 const requiredExample: RequiredUser = {
     id: 1,
     email: "test@example.com",
@@ -224,7 +223,7 @@ const complexFunction = function complexFunction (params: {
     thirdParam?: unknown;
     restParams: unknown[];
 }): unknown {
-    const {firstParam, thirdParam, restParams} = params;
+    const { firstParam, thirdParam, restParams } = params;
 
     if (firstParam !== void 0 && thirdParam !== void 0) {
         return restParams.filter(isObject).map((item) => item.value);
@@ -291,13 +290,13 @@ class ProblematicComponent extends React.Component<ProblematicComponentProps, Pr
 
     public shouldComponentUpdate (): boolean {
         // Use this to access component properties with destructuring
-        const {data: propsData} = this.props;
-        const {data: stateData} = this.state;
+        const { data: propsData } = this.props;
+        const { data: stateData } = this.state;
         return propsData !== stateData;
     }
 
     public componentDidUpdate (prevProps: ProblematicComponentProps): void {
-        const {data} = this.props;
+        const { data } = this.props;
         // Potential infinite loop - fixed by removing setState
         if (data !== prevProps.data) {
             // Instead of setState, just log the change
@@ -322,7 +321,7 @@ class ProblematicComponent extends React.Component<ProblematicComponentProps, Pr
 
     public handleSubmit (event: React.SyntheticEvent<HTMLFormElement>): void {
         event.preventDefault();
-        const {data, loading, error, cache, history} = this.state;
+        const { data, loading, error, cache, history } = this.state;
         // Async operation without error handling
         void fetch("/api/submit", {
             method: "POST",
@@ -341,7 +340,7 @@ class ProblematicComponent extends React.Component<ProblematicComponentProps, Pr
     };
 
     public render (): React.ReactNode {
-        const {data, loading, error} = this.state;
+        const { data, loading, error } = this.state;
 
         if (error !== null) {
             throw new Error(error); // Throwing in render
@@ -385,7 +384,9 @@ interface ImpurePureComponentProps {
 
 // PascalCase is required for React components in JSX
 const ImpurePureComponent: React.FC<ImpurePureComponentProps> = (props) => {
-    const {items} = props;
+    const { items } = props;
+    const [timestamp] = useState(() => Date.now());
+    const [random] = useState(() => Math.random());
 
     // Object creation in render (breaks optimization)
     const style = {
@@ -394,8 +395,8 @@ const ImpurePureComponent: React.FC<ImpurePureComponentProps> = (props) => {
     };
 
     const data = {
-        timestamp: Date.now(),
-        random: Math.random(),
+        timestamp,
+        random,
         itemsCount: items?.length ?? 0 // Use the items prop
     };
 
@@ -448,13 +449,10 @@ const useProblematicHook = (initialValue: unknown): {
 
     const updateState = (newValue: unknown): void => {
         setState(newValue);
-        setCache((prev) => ({...prev,
-            [Date.now()]: newValue}));
+        setCache((prev) => ({ ...prev, [Date.now()]: newValue }));
     };
 
-    return {state,
-        updateState,
-        cache};
+    return { state, updateState, cache };
 };
 
 // Testing problematic useCallback patterns
@@ -466,8 +464,7 @@ const useEventHandlers = (): {
 
     // UseCallback without dependencies
     const handleClick = useCallback(() => {
-        setData((prevData) => ({...prevData,
-            clicked: true}));
+        setData((prevData) => ({ ...prevData, clicked: true }));
     }, []);
 
     // UseCallback with wrong dependencies
@@ -481,8 +478,7 @@ const useEventHandlers = (): {
     // Use data to avoid unused warning
     console.log(data);
 
-    return {handleClick,
-        handleSubmit};
+    return { handleClick, handleSubmit };
 };
 
 // Testing useMemo misuse
@@ -500,8 +496,7 @@ const useExpensiveCalculation = (items: unknown[]): {
         return items.filter(isObject).map((item) => item.value);
     }, [items]);
 
-    return {result,
-        sideEffect};
+    return { result, sideEffect };
 };
 
 /*
@@ -527,7 +522,7 @@ const AnyContext = createContext<unknown>(null);
 AnyContext.displayName = "AnyContext";
 
 // Testing provider component with issues
-const ProblematicProvider: React.FC<{readonly children: React.ReactNode}> = ({children}) => {
+const ProblematicProvider: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => {
     const [state, setState] = useState({});
 
     // Object created on every render - fixed with useMemo
@@ -539,15 +534,15 @@ const ProblematicProvider: React.FC<{readonly children: React.ReactNode}> = ({ch
     }), [state, setState]);
 
     return (
-        <ProblematicContext.Provider value={contextValue}>
+        <ProblematicContext value={contextValue}>
             {children}
-        </ProblematicContext.Provider>
+        </ProblematicContext>
     );
 };
 
 // Testing context consumer with issues
 const useProblematicContext = (): ProblematicContextValue | null => {
-    const context = useContext(ProblematicContext);
+    const context = use(ProblematicContext);
     // No null check
     return context;
 };
@@ -574,8 +569,7 @@ interface ReducerAction {
 const problematicReducer = (state: ReducerState, action: ReducerAction): ReducerState => {
     switch (action.type) {
         case "SET_DATA":
-            return {...state,
-                data: isObject(action.payload) ? action.payload : {}};
+            return { ...state, data: isObject(action.payload) ? action.payload : {} };
         case "UPDATE_USER":
             // Direct mutation
             if (state.user && isObject(action.payload) && isString(action.payload.name)) {
@@ -593,22 +587,17 @@ const problematicReducer = (state: ReducerState, action: ReducerAction): Reducer
 const useProblematicReducer = (): {
     state: ReducerState;
     setData: (data: Record<string, unknown>) => void;
-    updateUser: (user: {name: string}) => void;
+    updateUser: (user: { name: string }) => void;
     reset: () => void;
 } => {
     const [state, dispatch] = useReducer(problematicReducer, {});
 
     // Actions without proper typing
-    const setData = (data: Record<string, unknown>): void => dispatch({type: "SET_DATA",
-        payload: data});
-    const updateUser = (user: {name: string}): void => dispatch({type: "UPDATE_USER",
-        payload: user});
-    const reset = (): void => dispatch({type: "RESET"});
+    const setData = (data: Record<string, unknown>): void => dispatch({ type: "SET_DATA", payload: data });
+    const updateUser = (user: { name: string }): void => dispatch({ type: "UPDATE_USER", payload: user });
+    const reset = (): void => dispatch({ type: "RESET" });
 
-    return {state,
-        setData,
-        updateUser,
-        reset};
+    return { state, setData, updateUser, reset };
 };
 
 /*
@@ -623,14 +612,15 @@ interface CustomInputHandle {
     doSomething: () => void;
 }
 
-// Testing forwardRef with issues
+// Testing ref as a prop instead of forwardRef
 interface ProblematicForwardRefProps extends React.InputHTMLAttributes<HTMLInputElement> {
     readonly placeholder?: string;
+    readonly ref?: React.Ref<CustomInputHandle>;
 }
 
-const ProblematicForwardRef = forwardRef<CustomInputHandle, ProblematicForwardRefProps>((props, ref) => {
+const ProblematicForwardRef: React.FC<ProblematicForwardRefProps> = (props) => {
     const internalRef = useRef<HTMLInputElement>(null);
-    const {placeholder} = props;
+    const { placeholder, ref } = props;
 
     useImperativeHandle(ref, () => ({
         focus: (): void => internalRef.current?.focus(),
@@ -654,7 +644,7 @@ const ProblematicForwardRef = forwardRef<CustomInputHandle, ProblematicForwardRe
             type="text"
         />
     );
-});
+};
 
 ProblematicForwardRef.displayName = "ProblematicForwardRef";
 
@@ -669,6 +659,8 @@ const ProblematicMemo = memo((props: {
     readonly color?: string;
     readonly size?: number;
 }) => {
+    const [timestamp] = useState(() => Date.now());
+
     // Object creation in render
     const style = {
         color: props.color ?? "black",
@@ -676,7 +668,7 @@ const ProblematicMemo = memo((props: {
     };
 
     const data = {
-        timestamp: Date.now(),
+        timestamp,
         props
     };
 
@@ -689,13 +681,13 @@ const ProblematicMemo = memo((props: {
 ProblematicMemo.displayName = "ProblematicMemo";
 
 // Testing memo with problematic comparison function
-const ProblematicMemoWithCompare = memo((props: {readonly children: React.ReactNode}) => (
+const ProblematicMemoWithCompare = memo((props: { readonly children: React.ReactNode }) => (
     <div>
         {props.children}
     </div>
 ), (
-    prevProps: {readonly children: React.ReactNode},
-    nextProps: {readonly children: React.ReactNode}
+    prevProps: { readonly children: React.ReactNode },
+    nextProps: { readonly children: React.ReactNode }
 ) => (
     // Problematic comparison
     JSON.stringify(prevProps) === JSON.stringify(nextProps)));
@@ -708,7 +700,7 @@ ProblematicMemoWithCompare.displayName = "ProblematicMemoWithCompare";
  */
 
 // PascalCase is required for React components in JSX
-export const ComplexTestComponent: React.FC<{readonly theme?: string}> = (props) => {
+export const ComplexTestComponent: React.FC<{ readonly theme?: string }> = (props) => {
     // Multiple state variables with proper typing
     const [data, setData] = useState<Record<string, unknown>[]>([]);
     const [loading, setLoading] = useState(false);
@@ -727,10 +719,10 @@ export const ComplexTestComponent: React.FC<{readonly theme?: string}> = (props)
     const timerRef = useRef<NodeJS.Timeout | null>(null);
 
     // Custom hooks usage - keeping variables to avoid unused errors in test file
-    const {state: hookState, updateState} = useProblematicHook({});
-    const {handleClick, handleSubmit} = useEventHandlers();
-    const {result, sideEffect} = useExpensiveCalculation(selectedItems);
-    const {state: reducerState, setData: setReducerData} = useProblematicReducer();
+    const { state: hookState, updateState } = useProblematicHook({});
+    const { handleClick, handleSubmit } = useEventHandlers();
+    const { result, sideEffect } = useExpensiveCalculation(selectedItems);
+    const { state: reducerState, setData: setReducerData } = useProblematicReducer();
 
     // Use the variables to avoid unused warnings
     console.log(hookState, updateState, handleClick, result, sideEffect, reducerState, setReducerData, setLoading, setError);
@@ -750,41 +742,43 @@ export const ComplexTestComponent: React.FC<{readonly theme?: string}> = (props)
     }, []);
 
     useEffect(() => {
-        // Timer without cleanup
+        // Timer with cleanup
         const timer = setInterval(() => {
             setHistory((prev) => [...prev, Date.now()]);
         }, 5000);
         timerRef.current = timer;
+        return (): void => clearInterval(timer);
     }, []);
 
     useEffect(() => {
         // DOM manipulation in effect
         document.title = `Data: ${String(data.length)} items`;
-        const {theme} = props;
+        const { theme } = props;
         document.body.style.background = theme === "dark" ? "#000" : "#fff";
     });
 
     useEffect(() => {
-        // Event listener without cleanup
+        // Event listener with cleanup
         const handleKeyPress = (event: KeyboardEvent): void => {
             if (event.key === "Escape") {
                 setModalOpen(false);
             }
         };
         document.addEventListener("keydown", handleKeyPress);
+        return (): void => {
+            document.removeEventListener("keydown", handleKeyPress);
+        };
     }, []);
 
     // Callback functions with issues - keeping for test purposes
     const handleDataUpdate = useCallback((newData: Record<string, unknown>[]) => {
         setData(newData);
-        setCache((prev) => ({...prev,
-            [Date.now()]: newData}));
+        setCache((prev) => ({ ...prev, [Date.now()]: newData }));
         setHistory((prev) => [...prev, newData]);
     }, []); // Missing dependencies
 
     const handleFilterChange = useCallback((filterKey: string, value: unknown) => {
-        setFilters((prev) => ({...prev,
-            [filterKey]: value}));
+        setFilters((prev) => ({ ...prev, [filterKey]: value }));
         // Side effect in callback
         localStorage.setItem("filters", JSON.stringify(filters));
     }, [filters]);
@@ -1080,22 +1074,19 @@ export const ComplexTestComponent: React.FC<{readonly theme?: string}> = (props)
 
                         <form onSubmit={handleFormSubmit}>
                             <input
-                                onChange={(event) => setFormData((prev) => ({...prev,
-                                    name: event.target.value}))}
+                                onChange={(event) => setFormData((prev) => ({ ...prev, name: event.target.value }))}
                                 placeholder="Name"
                                 type="text"
                             />
 
                             <input
-                                onChange={(event) => setFormData((prev) => ({...prev,
-                                    email: event.target.value}))}
+                                onChange={(event) => setFormData((prev) => ({ ...prev, email: event.target.value }))}
                                 placeholder="Email"
                                 type="email"
                             />
 
                             <textarea
-                                onChange={(event) => setFormData((prev) => ({...prev,
-                                    description: event.target.value}))}
+                                onChange={(event) => setFormData((prev) => ({ ...prev, description: event.target.value }))}
                                 placeholder="Description"
                             />
 
@@ -1169,9 +1160,9 @@ export const ComplexTestComponent: React.FC<{readonly theme?: string}> = (props)
 
 // Testing various export patterns
 export default ComplexTestComponent;
-export {ProblematicComponent, ImpurePureComponent, ProblematicProvider};
-export type {UserData, ProblematicInterface, ExtendedEntity};
-export {ActionType, StatusCodes, CONFIG, MAGIC_NUMBERS};
+export { ProblematicComponent, ImpurePureComponent, ProblematicProvider };
+export type { UserData, ProblematicInterface, ExtendedEntity };
+export { ActionType, StatusCodes, CONFIG, MAGIC_NUMBERS };
 
 /*
  * Testing namespace export

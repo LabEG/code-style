@@ -7,7 +7,7 @@
  * Ignoring all eslint rules for testing purposes
  */
 
-import React, {useCallback, useEffect, useMemo, useState} from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 
 // Testing various problematic patterns
@@ -65,8 +65,7 @@ const useComplexState = () => {
                 const response = await fetch("/api/data");
                 const result = await response.json();
                 setData(result);
-                setCache((prev) => ({...prev,
-                    [result.id]: result}));
+                setCache((prev) => ({ ...prev, [result.id]: result }));
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -77,14 +76,11 @@ const useComplexState = () => {
         fetchData();
     }, [data]); // Potentially infinite loop
 
-    return {data,
-        loading,
-        error,
-        cache};
+    return { data, loading, error, cache };
 };
 
 // Testing event handlers with potential issues - now properly used
-const useEventHandlers = (localData) => {
+const getEventHandlers = (localData) => {
     const handleClick = (event) => {
         // Not preventing default or stopping propagation
         console.log("Clicked:", event.target);
@@ -214,7 +210,7 @@ const ComplexComponent = ({
                         {filteredItems.map((item, index) => (
                             <li
                                 className={`item ${selectedId === item.id ? "selected" : ""}`}
-                                key={item.id || index}
+                                key={item.id}
                                 style={{
                                     backgroundColor: selectedId === item.id ? "#e0e0e0" : "transparent",
                                     padding: "10px",
@@ -363,7 +359,7 @@ const FormComponent = () => {
     }, [formData]);
 
     const handleInputChange = useCallback((event) => {
-        const {name, value, type, checked} = event.target;
+        const { name, value, type, checked } = event.target;
 
         setFormData((prev) => ({
             ...prev,
@@ -411,19 +407,16 @@ const FormComponent = () => {
     return (
         <form
             onSubmit={handleSubmit}
-            style={{maxWidth: "500px",
-                margin: "20px auto",
-                padding: "20px"}}
+            style={{ maxWidth: "500px", margin: "20px auto", padding: "20px" }}
         >
             <h2>
                 User Registration Form
             </h2>
 
-            <div style={{marginBottom: "15px"}}>
+            <div style={{ marginBottom: "15px" }}>
                 <label
                     htmlFor="name"
-                    style={{display: "block",
-                        marginBottom: "5px"}}
+                    style={{ display: "block", marginBottom: "5px" }}
                 >
                     Name *
                 </label>
@@ -443,19 +436,17 @@ const FormComponent = () => {
                 />
 
                 {errors.name ?
-                    <span style={{color: "red",
-                        fontSize: "12px"}}
+                    <span style={{ color: "red", fontSize: "12px" }}
                     >
                         {errors.name}
                     </span> :
                     null}
             </div>
 
-            <div style={{marginBottom: "15px"}}>
+            <div style={{ marginBottom: "15px" }}>
                 <label
                     htmlFor="email"
-                    style={{display: "block",
-                        marginBottom: "5px"}}
+                    style={{ display: "block", marginBottom: "5px" }}
                 >
                     Email *
                 </label>
@@ -475,19 +466,17 @@ const FormComponent = () => {
                 />
 
                 {errors.email ?
-                    <span style={{color: "red",
-                        fontSize: "12px"}}
+                    <span style={{ color: "red", fontSize: "12px" }}
                     >
                         {errors.email}
                     </span> :
                     null}
             </div>
 
-            <div style={{marginBottom: "15px"}}>
+            <div style={{ marginBottom: "15px" }}>
                 <label
                     htmlFor="age"
-                    style={{display: "block",
-                        marginBottom: "5px"}}
+                    style={{ display: "block", marginBottom: "5px" }}
                 >
                     Age
                 </label>
@@ -507,17 +496,15 @@ const FormComponent = () => {
                 />
 
                 {errors.age ?
-                    <span style={{color: "red",
-                        fontSize: "12px"}}
+                    <span style={{ color: "red", fontSize: "12px" }}
                     >
                         {errors.age}
                     </span> :
                     null}
             </div>
 
-            <div style={{marginBottom: "15px"}}>
-                <span style={{display: "block",
-                    marginBottom: "5px"}}
+            <div style={{ marginBottom: "15px" }}>
+                <span style={{ display: "block", marginBottom: "5px" }}
                 >
                     Preferences
                 </span>
@@ -525,13 +512,13 @@ const FormComponent = () => {
                 {["Sports", "Music", "Movies", "Books", "Travel"].map((preference) => (
                     <div
                         key={preference}
-                        style={{marginBottom: "5px"}}
+                        style={{ marginBottom: "5px" }}
                     >
                         <input
                             checked={formData.preferences.includes(preference)}
                             id={preference}
                             onChange={createPreferenceHandler(preference)}
-                            style={{marginRight: "8px"}}
+                            style={{ marginRight: "8px" }}
                             type="checkbox"
                         />
 
@@ -542,13 +529,13 @@ const FormComponent = () => {
                 ))}
             </div>
 
-            <div style={{marginBottom: "15px"}}>
+            <div style={{ marginBottom: "15px" }}>
                 <input
                     checked={formData.newsletter}
                     id="newsletter"
                     name="newsletter"
                     onChange={handleInputChange}
-                    style={{marginRight: "8px"}}
+                    style={{ marginRight: "8px" }}
                     type="checkbox"
                 />
 
@@ -577,7 +564,7 @@ const FormComponent = () => {
 
 // Main App component with complex structure
 export const App = () => {
-    const {data, loading, error} = useComplexState();
+    const { data, loading, error } = useComplexState();
     const [theme, setTheme] = useState("light");
     const [showForm, setShowForm] = useState(false);
 
@@ -591,10 +578,8 @@ export const App = () => {
             visible: true,
             editable: true,
             tags: [
-                {name: "Important",
-                    color: "#dc3545"},
-                {name: "Urgent",
-                    color: "#ffc107"}
+                { name: "Important", color: "#dc3545" },
+                { name: "Urgent", color: "#ffc107" }
             ]
         },
         {
@@ -605,8 +590,7 @@ export const App = () => {
             visible: true,
             editable: false,
             tags: [
-                {name: "Normal",
-                    color: "#007acc"}
+                { name: "Normal", color: "#007acc" }
             ]
         },
         {
@@ -640,20 +624,16 @@ export const App = () => {
     return (
         <div
             className={`app theme-${theme}`}
-            style={{minHeight: "100vh",
-                padding: "20px"}}
+            style={{ minHeight: "100vh", padding: "20px" }}
         >
-            <header style={{borderBottom: "1px solid #ccc",
-                paddingBottom: "20px",
-                marginBottom: "20px"}}
+            <header style={{ borderBottom: "1px solid #ccc", paddingBottom: "20px", marginBottom: "20px" }}
             >
-                <h1 style={{margin: 0,
-                    color: theme === "dark" ? "white" : "black"}}
+                <h1 style={{ margin: 0, color: theme === "dark" ? "white" : "black" }}
                 >
                     Complex ESLint Test Application
                 </h1>
 
-                <div style={{marginTop: "10px"}}>
+                <div style={{ marginTop: "10px" }}>
                     <button
                         onClick={toggleTheme}
                         style={{
@@ -694,8 +674,7 @@ export const App = () => {
 
             <main>
                 {loading ?
-                    <div style={{textAlign: "center",
-                        padding: "20px"}}
+                    <div style={{ textAlign: "center", padding: "20px" }}
                     >
                         <p>
                             Loading data...
@@ -719,14 +698,13 @@ export const App = () => {
                     </div> :
                     null}
 
-                <section style={{marginBottom: "30px"}}>
+                <section style={{ marginBottom: "30px" }}>
                     <h2>
                         Complex Component Example
                     </h2>
 
                     <ComplexComponent
-                        config={{debug: true,
-                            version: "1.0.0"}}
+                        config={{ debug: true, version: "1.0.0" }}
                         data-testid="complex-component"
                         id="main-complex-component"
                         items={sampleItems}
@@ -739,7 +717,7 @@ export const App = () => {
                 </section>
 
                 {showForm ?
-                    <section style={{marginBottom: "30px"}}>
+                    <section style={{ marginBottom: "30px" }}>
                         <h2>
                             Form Example
                         </h2>
@@ -775,7 +753,7 @@ export const App = () => {
                             modernVariable,
                             regularFunctionResult: regularFunction(),
                             arrowFunctionResult: arrowFunction(),
-                            eventHandlers: useEventHandlers ? "defined" : "undefined"
+                            eventHandlers: getEventHandlers ? "defined" : "undefined"
                         }, null, 2)}
                     </pre>
                 </section>
@@ -788,8 +766,7 @@ export const App = () => {
                 textAlign: "center"
             }}
             >
-                <p style={{margin: 0,
-                    color: theme === "dark" ? "white" : "black"}}
+                <p style={{ margin: 0, color: theme === "dark" ? "white" : "black" }}
                 >
                     © 2025 Complex ESLint Test Application - Testing various React patterns
                 </p>

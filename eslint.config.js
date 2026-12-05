@@ -1,12 +1,12 @@
 // eslint.config.js
-import {defineConfig, globalIgnores} from "eslint/config";
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import stylistic from "@stylistic/eslint-plugin";
+import { defineConfig, globalIgnores } from "eslint/config";
 import eslintReact from "@eslint-react/eslint-plugin";
-import reactHooks from "eslint-plugin-react-hooks";
-import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import globals from "globals";
+import js from "@eslint/js";
+import jsxA11y from "eslint-plugin-jsx-a11y-x";
+import reactHooks from "eslint-plugin-react-hooks";
+import stylistic from "@stylistic/eslint-plugin";
+import tseslint from "typescript-eslint";
 
 /**
  * For Next.js use @next/eslint-plugin-next instead of eslint-config-next to avoid plugin redefine conflicts.
@@ -19,7 +19,7 @@ export default defineConfig([
     globalIgnores(["**/node_modules/**", "**/dist/**"]),
 
     // Files-only config: declares lintable extensions (notably .jsx) for directory-based linting
-    {files: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]},
+    { files: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"] },
 
     js.configs.all,
     ...tseslint.configs.strict,
@@ -46,24 +46,35 @@ export default defineConfig([
             // Custom options replace defaults entirely, so default selectors are restated
             "@typescript-eslint/naming-convention": [
                 "error",
-                {selector: "enumMember",
-                    format: ["PascalCase"]}, // Enum members are PascalCase by TypeScript convention
-                {selector: "default",
+                {
+                    selector: "enumMember",
+                    format: ["PascalCase"]
+                }, // Enum members are PascalCase by TypeScript convention
+                {
+                    selector: "default",
                     format: ["camelCase"],
                     leadingUnderscore: "allow",
-                    trailingUnderscore: "allow"},
-                {selector: "import",
-                    format: ["camelCase", "PascalCase"]},
-                {selector: "variable",
+                    trailingUnderscore: "allow"
+                },
+                {
+                    selector: "import",
+                    format: ["camelCase", "PascalCase"]
+                },
+                {
+                    selector: "variable",
                     format: ["camelCase", "UPPER_CASE"],
                     leadingUnderscore: "allow",
-                    trailingUnderscore: "allow"},
-                {selector: "typeLike",
-                    format: ["PascalCase"]}
+                    trailingUnderscore: "allow"
+                },
+                {
+                    selector: "typeLike",
+                    format: ["PascalCase"]
+                }
             ],
             "@typescript-eslint/no-magic-numbers": "off",
             "@typescript-eslint/prefer-readonly-parameter-types": "off", // Wrong immutable undestand
-            "@typescript-eslint/no-confusing-void-expression": "off" // More nice
+            "@typescript-eslint/no-confusing-void-expression": "off", // More nice
+            "@typescript-eslint/no-inferrable-types": "off" // More strict typing
         }
     },
 
@@ -73,20 +84,27 @@ export default defineConfig([
             // React components are declared as PascalCase variables
             "@typescript-eslint/naming-convention": [
                 "error",
-                {selector: "enumMember",
-                    format: ["PascalCase"]}, // Enum members are PascalCase by TypeScript convention
-                {selector: "default",
+                {
+                    selector: "enumMember",
+                    format: ["PascalCase"]
+                }, // Enum members are PascalCase by TypeScript convention
+                {
+                    selector: "default",
                     format: ["camelCase"],
                     leadingUnderscore: "allow",
-                    trailingUnderscore: "allow"},
-                {selector: "import",
-                    format: ["camelCase", "PascalCase"]},
-                {selector: "variable",
+                    trailingUnderscore: "allow"
+                },
+                {
+                    selector: "import",
+                    format: ["camelCase", "PascalCase"]
+                },
+                {
+                    selector: "variable",
                     format: ["camelCase", "UPPER_CASE", "PascalCase"],
                     leadingUnderscore: "allow",
-                    trailingUnderscore: "allow"}, // React components are PascalCase
-                {selector: "typeLike",
-                    format: ["PascalCase"]}
+                    trailingUnderscore: "allow"
+                }, // React components are PascalCase
+                { selector: "typeLike", format: ["PascalCase"] }
             ]
         }
     },
@@ -119,22 +137,22 @@ export default defineConfig([
              * Stylistic rules
              */
             "@stylistic/max-len": [
-                "error", {
+                "error",
+                {
                     code: 140,
                     comments: 140
                 }
             ], // More nice, for modern screens
             "@stylistic/padded-blocks": [
-                "error", {
+                "error",
+                {
                     classes: "always",
                     blocks: "never",
                     switches: "never"
                 }
             ], // More nice
-            "@stylistic/function-call-argument-newline": ["error", "consistent"], // More nice
             "@stylistic/quote-props": ["error", "as-needed"], // More nice
             "@stylistic/multiline-ternary": ["error", "always-multiline"], // More nice
-            "@stylistic/array-element-newline": ["error", "consistent"], // More nice
             "@stylistic/operator-linebreak": ["error", "after"], // More nice
             "@stylistic/no-extra-parens": "off", // Conflict with @stylistic/no-confusing-arrow
             "@stylistic/dot-location": ["error", "property"], // More nice

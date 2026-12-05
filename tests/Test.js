@@ -56,8 +56,7 @@ const testEquality = (valueA, valueB) => {
 
 // Testing object and array manipulation with mutations
 const originalArray = [1, 2, 3, 4, 5];
-const originalObject = {name: "John",
-    age: 30};
+const originalObject = { name: "John", age: 30 };
 
 // Direct mutation (should avoid)
 originalArray.push(6);
@@ -112,7 +111,7 @@ const arrowFunction = (valueX, valueY) => valueX + valueY;
 
 // Function with object parameter instead of many parameters
 const tooManyParams = (parameters) => {
-    const {valueA, valueB, valueC, valueD, valueE, valueF, valueG, valueH, valueI, valueJ} = parameters;
+    const { valueA, valueB, valueC, valueD, valueE, valueF, valueG, valueH, valueI, valueJ } = parameters;
     return valueA + valueB + valueC + valueD + valueE + valueF + valueG + valueH + valueI + valueJ;
 };
 
@@ -141,7 +140,7 @@ class ProblematicClass {
 
     constructor (userData) {
         // Using object parameter instead of many parameters
-        const {name, age, email, phone, address, city, country, zipCode} = userData;
+        const { name, age, email, phone, address, city, country, zipCode } = userData;
         this.name = name;
         this.age = age;
         this.email = email;
@@ -258,8 +257,7 @@ const processNumbers = () => {
         console.log("Processing:", number);
     });
 
-    return {sum,
-        results};
+    return { sum, results };
 };
 
 // Testing error handling patterns
@@ -293,9 +291,7 @@ const regexTests = () => {
     // Using string method instead of regex for simple operations
     const startsWithHello = (str) => str.startsWith("Hello");
 
-    return {emailRegex,
-        vulnerableRegex,
-        startsWithHello};
+    return { emailRegex, vulnerableRegex, startsWithHello };
 };
 
 // Testing switch statements with proper structure
@@ -352,8 +348,7 @@ const typeCoercionTests = (value) => {
     // Using explicit boolean conversion
     const boolValue = Boolean(value);
 
-    return {result,
-        boolValue};
+    return { result, boolValue };
 };
 
 // Testing module patterns and exports
@@ -413,7 +408,7 @@ const createHandlersInLoop = () => {
 };
 
 const inefficientObjectAccess = () => {
-    const nestedObject = {level1: {level2: {level3: {data: "deep value"}}}};
+    const nestedObject = { level1: { level2: { level3: { data: "deep value" } } } };
     const cachedReference = nestedObject.level1.level2.level3.data;
     for (let index = 0; index < 1000; index += 1) {
         console.log(cachedReference);
