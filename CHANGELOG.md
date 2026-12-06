@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.0] - 2026-12-06
+
+### 🚀 Features
+
+- Allow PascalCase destructured variables and disable parameter-properties rule
+
 ## [7.3.0] - 2026-12-05
 
 ### 🚀 Features
