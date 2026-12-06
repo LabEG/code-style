@@ -51,6 +51,13 @@ export default defineConfig([
                     format: ["PascalCase"]
                 }, // Enum members are PascalCase by TypeScript convention
                 {
+                    selector: "variable",
+                    modifiers: ["destructured"],
+                    format: ["camelCase", "UPPER_CASE", "PascalCase"],
+                    leadingUnderscore: "allow",
+                    trailingUnderscore: "allow"
+                },
+                {
                     selector: "default",
                     format: ["camelCase"],
                     leadingUnderscore: "allow",
@@ -74,7 +81,8 @@ export default defineConfig([
             "@typescript-eslint/no-magic-numbers": "off",
             "@typescript-eslint/prefer-readonly-parameter-types": "off", // Wrong immutable undestand
             "@typescript-eslint/no-confusing-void-expression": "off", // More nice
-            "@typescript-eslint/no-inferrable-types": "off" // More strict typing
+            "@typescript-eslint/no-inferrable-types": "off", // More strict typing
+            "@typescript-eslint/parameter-properties": "off" // Needed for DI classes
         }
     },
 
@@ -88,6 +96,13 @@ export default defineConfig([
                     selector: "enumMember",
                     format: ["PascalCase"]
                 }, // Enum members are PascalCase by TypeScript convention
+                {
+                    selector: "variable",
+                    modifiers: ["destructured"],
+                    format: ["camelCase", "UPPER_CASE", "PascalCase"],
+                    leadingUnderscore: "allow",
+                    trailingUnderscore: "allow"
+                },
                 {
                     selector: "default",
                     format: ["camelCase"],
