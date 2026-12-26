@@ -36,12 +36,20 @@
         "url": "https://github.com/LabEG/code-style/issues"
     },
     "lint-staged": {
-        "./tests/**/*.(ts|tsx|js|jsx)": [
-            "eslint tests/**"
+        "tests/**/*.{ts,tsx,js,jsx}": [
+            "eslint --fix"
         ]
     },
     "scripts": {
-        "test": "eslint tests/**",
+        "lint": "eslint tests/ scripts/",
+        "lint:fix": "eslint --fix tests/ scripts/",
+        "typecheck": "tsc --noEmit",
+        "test": "npm run lint && node scripts/test-rules.mjs",
+        "coverage": "node --test --experimental-test-coverage --test-coverage-include=eslint.config.js scripts/test-rules.mjs",
+        "build": "npm pack --dry-run",
+        "test:package": "node scripts/check-package.mjs",
+        "check": "npm run typecheck && npm test && npm run build && npm run test:package",
+        "prepublishOnly": "npm run check",
         "release": "cliff-jumper --name '@labeg/code-style' --package-path '.' --no-skip-changelog --no-skip-tag",
         "upgrade": "ncu -u && rimraf -v node_modules package-lock.json && npm install",
         "prepare": "husky"

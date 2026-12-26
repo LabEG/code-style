@@ -104,14 +104,17 @@ chore: upgrade dependencies
 Before submitting your PR:
 
 ```bash
-# Run ESLint tests
-npm test
+# Run the local CI checks after npm ci
+npm run check
 
 # Check for security vulnerabilities
 npm audit
 ```
 
-All tests must pass before your PR can be merged.
+`npm run lint` never edits files. Use `npm run lint:fix` for automatic fixes.
+`npm test` lints the fixtures and checks that invalid code triggers the expected rules.
+`npm run typecheck` checks the TypeScript fixtures. This package ships JavaScript directly:
+`npm run build` inspects the package contents and `npm run test:package` tests the installed archive.
 
 ## Review Process
 
