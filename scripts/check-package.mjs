@@ -7,7 +7,8 @@ import ts from "typescript";
 const npm = process.env.npm_execpath;
 const cwd = mkdtempSync(join(tmpdir(), "code-style-consumer-"));
 try {
-    const pack = [npm, "pack", "--ignore-scripts", "--json", "--pack-destination", cwd];
+    // Keep npm 10 from printing prepare output before the JSON even with --ignore-scripts.
+    const pack = [npm, "pack", "--ignore-scripts", "--foreground-scripts=false", "--json", "--pack-destination", cwd];
     const [archive] = JSON.parse(execFileSync(process.execPath, pack, { encoding: "utf8" }));
     writeFileSync(join(cwd, "package.json"), JSON.stringify({ private: true, type: "module" }));
     const install = [
