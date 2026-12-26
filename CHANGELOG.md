@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.1] - 2026-12-26
+
+### ⚙️ Miscellaneous Tasks
+
+- Verify lint rules and the installed code style package
+
 ## [7.4.0] - 2026-12-06
 
 ### 🚀 Features
