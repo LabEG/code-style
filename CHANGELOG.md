@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.4] - 2026-12-31
+
+### 🐛 Bug Fixes
+
+- *(deps)* Require patched js-yaml 4.x in development
+
+### ⚙️ Miscellaneous Tasks
+
+- *(deps)* Bump minimatch from 11.0.10 to 11.0.31 (#120)
+
 ## [7.4.3] - 2026-12-31
 
 ### ⚙️ Miscellaneous Tasks
