@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.3] - 2026-12-31
+
+### ⚙️ Miscellaneous Tasks
+
+- Require the full test matrix before merging and keep TypeScript 6
+
 ## [7.4.2] - 2026-12-26
 
 ### 🐛 Bug Fixes
