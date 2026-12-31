@@ -54,6 +54,9 @@
         "upgrade": "ncu -u && rimraf -v node_modules package-lock.json && npm install",
         "prepare": "husky"
     },
+    "overrides": {
+        "js-yaml@4": "^4.3.3"
+    },
     "peerDependencies": {
         "typescript": ">=5.0.0"
     },
