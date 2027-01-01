@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.5] - 2027-01-01
+
 ## [7.4.4] - 2026-12-31
 
 ### 🐛 Bug Fixes
